@@ -107,6 +107,7 @@ builder.Services.AddScoped<HiddenItemsService>();
 
 // Buscador rápido de bebidas
 builder.Services.AddScoped<IProductSearchService, ProductSearchService>();
+builder.Services.AddScoped<IOffersStoryService, OffersStoryService>();
 builder.Services.AddScoped<Daniel_Licors_Store.Components.Shared.QuickSearchState>();
 
 // ── APP ───────────────────────────────────────────────────────────────────────

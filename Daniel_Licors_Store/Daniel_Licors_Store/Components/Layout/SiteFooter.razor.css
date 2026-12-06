@@ -1,0 +1,321 @@
+﻿/* ======================================================================
+   PIE DE PÁGINA — Daniel Liquor Store
+   Mismo lenguaje visual que la barra superior: negro profundo, crimson y oro.
+   ====================================================================== */
+
+.lf {
+    position: relative;
+    margin-top: 3rem;
+    color: var(--liq-ink, #F3EFE7);
+    font-family: 'Poppins', sans-serif;
+    background:
+        radial-gradient(900px 260px at 12% 0%, rgba(255, 23, 68, 0.10), transparent 70%),
+        radial-gradient(700px 240px at 92% 0%, rgba(232, 196, 104, 0.08), transparent 70%),
+        linear-gradient(180deg, rgba(10, 6, 7, 0.85) 0%, #050505 100%);
+}
+
+.lf-topline {
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, var(--liq-crimson, #FF1744) 25%, var(--liq-gold, #E8C468) 60%, transparent 100%);
+    opacity: .9;
+}
+
+.lf-wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 2.6rem 1.5rem 1.4rem;
+}
+
+.lf-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr 1.25fr;
+    gap: 1.6rem 2.2rem;
+    align-items: start;
+}
+
+/* ───────── Marca ───────── */
+.lf-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .8rem;
+    text-decoration: none;
+}
+
+.lf-badge {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--liq-crimson, #FF1744);
+    background: rgba(255, 23, 68, 0.10);
+    border: 1px solid rgba(255, 23, 68, 0.45);
+    box-shadow: 0 0 22px rgba(255, 23, 68, 0.25);
+}
+
+.lf-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.lf-brand-main {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: 2px;
+    background: linear-gradient(95deg, var(--liq-gold-soft, #F5DFA0) 0%, var(--liq-ink, #F3EFE7) 45%, var(--liq-gold, #E8C468) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.lf-brand-sub {
+    margin-top: 4px;
+    font-size: .6rem;
+    font-weight: 500;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: var(--liq-muted, #B9AFAE);
+}
+
+.lf-lema {
+    margin: 1.1rem 0 1rem;
+    color: var(--liq-muted, #B9AFAE);
+    font-size: .92rem;
+    line-height: 1.55;
+    max-width: 30ch;
+}
+
+.lf-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem;
+}
+
+.lf-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .5rem .95rem;
+    border-radius: 999px;
+    font-size: .85rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--liq-ink, #F3EFE7);
+    border: 1px solid rgba(232, 196, 104, 0.25);
+    background: rgba(255, 255, 255, 0.03);
+    transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+
+.lf-chip:hover {
+    transform: translateY(-2px);
+    border-color: var(--liq-gold, #E8C468);
+    background: rgba(232, 196, 104, 0.10);
+}
+
+/* ───────── Sucursal ───────── */
+.lf-branch {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+}
+
+.lf-title {
+    margin: 0 0 .15rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: .5px;
+    color: var(--liq-gold, #E8C468);
+}
+
+.lf-addr,
+.lf-line {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .75rem .9rem;
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--liq-ink, #F3EFE7);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    font-size: .92rem;
+    line-height: 1.35;
+    transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+
+.lf-addr small,
+.lf-line small {
+    display: block;
+    margin-top: 2px;
+    font-size: .72rem;
+    color: var(--liq-muted, #B9AFAE);
+}
+
+.lf-addr:hover,
+.lf-line:not(.lf-static):hover {
+    transform: translateY(-2px);
+    border-color: rgba(232, 196, 104, 0.45);
+    background: rgba(232, 196, 104, 0.07);
+}
+
+.lf-addr ::deep .mud-icon-root {
+    color: var(--liq-crimson, #FF1744);
+}
+
+.lf-line ::deep .mud-icon-root {
+    color: var(--liq-gold, #E8C468);
+}
+
+.lf-wa ::deep .mud-icon-root {
+    color: #25D366;
+}
+
+.lf-static {
+    cursor: default;
+}
+
+.lf-maps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.lf-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .45rem .8rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: #1a1209;
+    background: linear-gradient(135deg, var(--liq-gold-soft, #F5DFA0), var(--liq-gold, #E8C468));
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.lf-pill:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(232, 196, 104, 0.30);
+}
+
+.lf-pill ::deep .mud-icon-root {
+    color: #1a1209;
+}
+
+/* ───────── Mapa ───────── */
+.lf-mapframe {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 11;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(232, 196, 104, 0.25);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+    background: #111;
+}
+
+.lf-mapframe iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    /* Mapa en tono oscuro para que combine con el sitio. Si prefieres el mapa a color normal, borra esta línea. */
+    filter: grayscale(.25) invert(.9) hue-rotate(180deg) contrast(.95);
+}
+
+.lf-cta {
+    margin-top: .8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: .8rem 1rem;
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: .95rem;
+    text-decoration: none;
+    color: #fff;
+    background: linear-gradient(135deg, var(--liq-crimson, #FF1744), var(--liq-crimson-mid, #B71C1C));
+    box-shadow: 0 10px 26px rgba(255, 23, 68, 0.28);
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.lf-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(255, 23, 68, 0.40);
+}
+
+.lf-cta ::deep .mud-icon-root {
+    color: #fff;
+}
+
+/* ───────── Barra inferior ───────── */
+.lf-bottom {
+    margin-top: 2.2rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid rgba(232, 196, 104, 0.18);
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+    font-size: .78rem;
+    color: var(--liq-muted, #B9AFAE);
+}
+
+.lf-nav {
+    display: flex;
+    gap: 1.2rem;
+}
+
+.lf-nav a {
+    color: var(--liq-ink, #F3EFE7);
+    text-decoration: none;
+    opacity: .85;
+}
+
+.lf-nav a:hover {
+    color: var(--liq-gold, #E8C468);
+    opacity: 1;
+}
+
+.lf-legal {
+    flex-basis: 100%;
+    text-align: center;
+    font-size: .72rem;
+    opacity: .8;
+}
+
+/* ───────── Celular y tablet ───────── */
+@media (max-width: 980px) {
+    .lf-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lf-wrap {
+        padding: 2rem 1.1rem 1.2rem;
+    }
+
+    .lf-lema {
+        max-width: none;
+    }
+
+    .lf-pill,
+    .lf-chip {
+        padding: .65rem 1rem;
+    }
+
+    .lf-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .lf-legal {
+        text-align: left;
+    }
+}

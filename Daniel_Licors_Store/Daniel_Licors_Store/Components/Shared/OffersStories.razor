@@ -1,0 +1,29 @@
+﻿@* "Estados" de ofertas: una fila de círculos (combos y promociones de hoy) que abre
+   una pantalla completa tipo historias. La fila la pinta Blazor; el visor completo
+   (gestos, barras de progreso, cuenta regresiva) lo maneja wwwroot/js/offers-stories.js
+   para que cada toque responda al instante, sin viajes al servidor. *@
+
+@if (_offers.Count > 0)
+{
+    <section class="os-section" aria-label="Ofertas de hoy">
+        <div class="os-head">
+            <span class="os-fire" aria-hidden="true">🔥</span>
+            <span class="os-title">OFERTAS DE HOY</span>
+            <span class="os-count">@_offers.Count activa@(_offers.Count == 1 ? "" : "s")</span>
+        </div>
+
+        <div class="os-rail" role="list">
+            @for (var i = 0; i < _offers.Count; i++)
+            {
+                var o = _offers[i];
+                <button type="button" class="os-ring" role="listitem" data-os-i="@i" aria-label="Ver oferta: @o.Title">
+                    <span class="os-avatar">
+                        <span class="os-pic" style="background-image:url('@o.ImageUrl')"></span>
+                        <i class="os-tag @(o.Kind == "combo" ? "" : "os-tag-promo")">@(o.Kind == "combo" ? "COMBO" : "PROMO")</i>
+                    </span>
+                    <em>@o.Label</em>
+                </button>
+            }
+        </div>
+    </section>
+}

@@ -1,0 +1,175 @@
+﻿@using Daniel_Licors_Store.Components.Shared
+@using Microsoft.AspNetCore.Components.Routing
+@implements IDisposable
+@inject NavigationManager Nav
+
+@if (!_hide)
+{
+    var principal = Sucursales.Lista[0];
+
+    <footer class="lf" aria-label="Ubicación y contacto">
+        <div class="lf-topline"></div>
+
+        <div class="lf-wrap">
+            <div class="lf-grid">
+
+                @* ───────────── Marca ───────────── *@
+                <section class="lf-col lf-about">
+                    <a href="/" class="lf-brand" aria-label="Daniel Liquor, ir al inicio">
+                        <span class="lf-badge"><MudIcon Icon="@Icons.Material.Filled.LocalBar" /></span>
+                        <span class="lf-brand-text">
+                            <span class="lf-brand-main">DANIEL LIQUOR</span>
+                            <span class="lf-brand-sub">Fine Spirits &amp; Store</span>
+                        </span>
+                    </a>
+
+                    <p class="lf-lema">@Sucursales.Lema</p>
+
+                    <div class="lf-social">
+                        <a class="lf-chip" href="@InstagramUrl" target="_blank" rel="noopener">
+                            <MudIcon Icon="@Icons.Custom.Brands.Instagram" Size="Size.Small" />
+                            <span>@InstagramHandle</span>
+                        </a>
+                    </div>
+                </section>
+
+                @* ───────────── Sucursales ───────────── *@
+                @foreach (var s in Sucursales.Lista)
+                {
+                    <section class="lf-col lf-branch">
+                        <h3 class="lf-title">Sucursal @s.Nombre</h3>
+
+                        <a class="lf-addr" href="@GoogleMaps(s)" target="_blank" rel="noopener"
+                           aria-label="Abrir la ubicación de la sucursal @s.Nombre en el mapa">
+                            <MudIcon Icon="@Icons.Material.Filled.Place" />
+                            <span>
+                                @s.Direccion
+                                <small>Toca para abrir el mapa</small>
+                            </span>
+                        </a>
+
+                        <div class="lf-maps">
+                            <a class="lf-pill" href="@GoogleMaps(s)" target="_blank" rel="noopener">
+                                <MudIcon Icon="@Icons.Material.Filled.Map" Size="Size.Small" /> Google Maps
+                            </a>
+                            <a class="lf-pill" href="@Waze(s)" target="_blank" rel="noopener">
+                                <MudIcon Icon="@Icons.Material.Filled.Navigation" Size="Size.Small" /> Waze
+                            </a>
+                            <a class="lf-pill" href="@AppleMaps(s)" target="_blank" rel="noopener">
+                                <MudIcon Icon="@Icons.Material.Filled.Explore" Size="Size.Small" /> Apple Maps
+                            </a>
+                        </div>
+
+                        <a class="lf-line" href="tel:@s.Telefono">
+                            <MudIcon Icon="@Icons.Material.Filled.Phone" />
+                            <span>@s.TelefonoVisible<small>Llamar ahora</small></span>
+                        </a>
+
+                        @if (!string.IsNullOrWhiteSpace(s.WhatsAppUrl))
+                        {
+                            <a class="lf-line lf-wa" href="@s.WhatsAppUrl" target="_blank" rel="noopener">
+                                <MudIcon Icon="@Icons.Custom.Brands.WhatsApp" />
+                                <span>Escríbenos por WhatsApp<small>Respuesta rápida</small></span>
+                            </a>
+                        }
+
+                        @if (!string.IsNullOrWhiteSpace(s.Horario))
+                        {
+                            <div class="lf-line lf-static">
+                                <MudIcon Icon="@Icons.Material.Filled.Schedule" />
+                                <span>@s.Horario</span>
+                            </div>
+                        }
+                    </section>
+                }
+
+                @* ───────────── Mapa ───────────── *@
+                <section class="lf-col lf-map">
+                    <div class="lf-mapframe">
+                        <iframe title="Mapa de la sucursal @principal.Nombre"
+                                src="@MapEmbed(principal)"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                allowfullscreen></iframe>
+                    </div>
+                    <a class="lf-cta" href="@GoogleMaps(principal)" target="_blank" rel="noopener">
+                        <MudIcon Icon="@Icons.Material.Filled.Directions" Size="Size.Small" /> Cómo llegar
+                    </a>
+                </section>
+
+            </div>
+
+            <div class="lf-bottom">
+                <span>© @DateTime.Now.Year Daniel Liquor Store. Todos los derechos reservados.</span>
+                <nav class="lf-nav" aria-label="Enlaces del pie de página">
+                    <a href="/">Inicio</a>
+                    <a href="/carrito">Mi carrito</a>
+                </nav>
+                <span class="lf-legal">El consumo de alcohol perjudica la salud (Ley 42-01). Venta solo a mayores de edad.</span>
+            </div>
+        </div>
+    </footer>
+}
+
+@code {
+    private bool _hide;
+
+    private static string InstagramHandle => "@" + Sucursales.Instagram;
+    private static string InstagramUrl => $"https://instagram.com/{Sucursales.Instagram}";
+
+    protected override void OnInitialized()
+    {
+        Nav.LocationChanged += OnLocationChanged;
+        Evaluate();
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        Evaluate();
+        InvokeAsync(StateHasChanged);
+    }
+
+    // El pie de página no se muestra en las pantallas de administración.
+    private void Evaluate()
+    {
+        var path = new Uri(Nav.Uri).AbsolutePath;
+        _hide = path.StartsWith("/admin", StringComparison.OrdinalIgnoreCase);
+    }
+
+    public void Dispose() => Nav.LocationChanged -= OnLocationChanged;
+
+    // ───────────── Enlaces de mapas (abren la app del celular si está instalada) ─────────────
+
+    private static string Enc(string s) => Uri.EscapeDataString(s);
+
+    private static bool TryCoords(string q, out string lat, out string lng)
+    {
+        lat = lng = string.Empty;
+        var parts = q.Split(',');
+        if (parts.Length == 2
+            && double.TryParse(parts[0].Trim(), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out _)
+            && double.TryParse(parts[1].Trim(), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out _))
+        {
+            lat = parts[0].Trim();
+            lng = parts[1].Trim();
+            return true;
+        }
+        return false;
+    }
+
+    private static string GoogleMaps(Sucursal s) =>
+        $"https://www.google.com/maps/search/?api=1&query={Enc(s.ConsultaMapa)}";
+
+    private static string Waze(Sucursal s) =>
+        TryCoords(s.ConsultaMapa, out var lat, out var lng)
+            ? $"https://waze.com/ul?ll={lat},{lng}&navigate=yes"
+            : $"https://waze.com/ul?q={Enc(s.ConsultaMapa)}&navigate=yes";
+
+    private static string AppleMaps(Sucursal s) =>
+        TryCoords(s.ConsultaMapa, out var lat, out var lng)
+            ? $"https://maps.apple.com/?ll={lat},{lng}&q={Enc("Daniel Liquor " + s.Nombre)}"
+            : $"https://maps.apple.com/?q={Enc(s.ConsultaMapa)}";
+
+    private static string MapEmbed(Sucursal s) =>
+        $"https://www.google.com/maps?q={Enc(s.ConsultaMapa)}&output=embed";
+}
